@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Mobile App & PWA Meta Tags -->
+    <title>MF | রাজকীয় পোশাক ও ফ্যাশন অ্যাপ</title>
+    <meta name="application-name" content="MF">
+    <meta name="apple-mobile-web-app-title" content="MF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0A1628">
+
+    <!-- Dynamic App Icons & Manifest (Populated safely via JS) -->
+    <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+    <link id="faviconIcon" rel="icon" type="image/svg+xml" href="">
+    <link id="pwaManifest" rel="manifest" href="">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri & Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        serif: ['"Cinzel"', 'serif'],
+                    },
+                    colors: {
+                        royal: {
+                            950: '#060D1A',
+                            900: '#0A1628',
+                            800: '#0E1D35',
+                            700: '#182D4F',
+                        },
+                        gold: {
+                            100: '#FBF5DC',
+                            200: '#F3E5AB',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#B59020',
+                            700: '#8C6D14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Native Mobile App Styling & Pure CSS Splash Fallback */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #060D1A;
+            color: #F8FAFC;
+            overscroll-behavior-y: none;
+            user-select: none;
+        }
+        input, textarea, select {
+            user-select: text;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B59020 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B59020 100%);
+        }
+        .app-shell {
+            max-width: 560px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #0A1628;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            position: relative;
+            padding-bottom: 86px;
+        }
+        @media (min-width: 768px) {
+            .app-shell {
+                max-width: 960px;
+                border-left: 1px solid rgba(212, 175, 55, 0.22);
+                border-right: 1px solid rgba(212, 175, 55, 0.22);
+            }
+        }
+        .bottom-nav-container {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .bottom-nav-container {
+                max-width: 960px;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Guaranteed Splash Screen Auto-Hide Animation (Never Gets Stuck) */
+        @keyframes splashAutoDismiss {
+            0%, 75% { opacity: 1; visibility: visible; pointer-events: auto; }
+            100% { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+        .splash-auto-hide {
+            animation: splashAutoDismiss 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes slideUpSheet {
+            from { transform: translateY(100%); opacity: 0.4; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .sheet-animate {
+            animation: slideUpSheet 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ==================== SPLASH SCREEN (Auto-dismisses via CSS + JS) ==================== -->
+    <div id="appSplashScreen" class="splash-auto-hide fixed inset-0 z-[100] bg-royal-900 flex flex-col items-center justify-center">
+        <div class="w-32 h-32 rounded-full bg-royal-950 border-2 border-gold-500 flex items-center justify-center shadow-[0_0_40px_rgba(212,175,55,0.35)] mb-4">
+            <svg viewBox="0 0 120 120" class="w-28 h-28">
+                <defs>
+                    <linearGradient id="splashGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FBF5DC"/>
+                        <stop offset="50%" stop-color="#D4AF37"/>
+                        <stop offset="100%" stop-color="#8C6D14"/>
+                    </linearGradient>
+                </defs>
+                <path d="M32 38 L40 18 L52 30 L60 14 L68 30 L80 18 L88 38 Z" fill="url(#splashGold)"/>
+                <rect x="34" y="40" width="52" height="4.5" rx="2" fill="url(#splashGold)"/>
+                <path d="M22 72 C10 60, 12 45, 28 52 C20 55, 22 65, 30 68" fill="none" stroke="url(#splashGold)" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M98 72 C110 60, 108 45, 92 52 C100 55, 98 65, 90 68" fill="none" stroke="url(#splashGold)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="60" cy="72" r="26" fill="none" stroke="url(#splashGold)" stroke-width="3"/>
+                <text x="60" y="81" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="25" fill="url(#splashGold)">MF</text>
+            </svg>
+        </div>
+        <h1 class="font-serif text-4xl font-extrabold gold-gradient-text tracking-[0.25em]">MF</h1>
+        <p class="text-gold-200/80 text-xs tracking-widest mt-1">রাজকীয় পোশাক ও ফ্যাশন স্টোর</p>
+    </div>
+
+    <!-- ==================== MAIN APP SHELL ==================== -->
+    <div class="app-shell">
+
+        <!-- Sticky Top App Header -->
+        <header class="sticky top-0 z-30 bg-royal-900/95 backdrop-blur-md border-b border-gold-500/25">
+            <!-- Sub-Header Info Strip (WhatsApp/bKash & Showroom Address) -->
+            <div class="bg-royal-950/90 border-b border-gold-500/15 px-3.5 py-1.5 flex items-center justify-between text-[11px] text-gold-200/90 gap-2">
+                <span class="truncate"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার</span>
+                <a href="https://wa.me/8801837321075?text=আসসালামু%20আলাইকুম%20MF,%20আমি%20পোশাক%20অর্ডার%20করতে%20চাই।" target="_blank" class="shrink-0 font-semibold text-emerald-400 hover:underline">
+                    <i class="fa-brands fa-whatsapp mr-1"></i>০১৮৩৭৩২১০৭৫
+                </a>
+            </div>
+
+            <!-- Main App Bar -->
+            <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+                <!-- MF Crown Monogram Logo -->
+                <div onclick="switchTab('home')" class="flex items-center gap-2.5 cursor-pointer">
+                    <div class="w-10 h-10 rounded-full bg-royal-950 border border-gold-500 flex items-center justify-center shadow shrink-0">
+                        <svg viewBox="0 0 100 100" class="w-8 h-8">
+                            <defs>
+                                <linearGradient id="headerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F3E5AB"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#8C6D14"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M25 32 L32 16 L43 26 L50 12 L57 26 L68 16 L75 32 Z" fill="url(#headerGold)"/>
+                            <rect x="27" y="34" width="46" height="4" rx="2" fill="url(#headerGold)"/>
+                            <circle cx="50" cy="62" r="24" fill="none" stroke="url(#headerGold)" stroke-width="2.5"/>
+                            <text x="50" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="22" fill="url(#headerGold)">MF</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-extrabold gold-gradient-text tracking-widest block leading-none">MF</span>
+                        <span class="text-[10px] text-slate-300 block mt-0.5">বিকাশ / WhatsApp: ০১৮৩৭৩২১০৭৫</span>
+                    </div>
+                </div>
+
+                <!-- Right Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <!-- Quick Add Photo / Product Button -->
+                    <button onclick="openAddProductSheet()"
+                        class="flex items-center gap-1.5 bg-royal-800 hover:bg-royal-700 text-gold-200 border border-gold-500/40 px-3 py-2 rounded-full text-xs font-bold transition active:scale-95">
+                        <i class="fa-solid fa-camera text-gold-400"></i>
+                        <span>+ ছবি/পণ্য যোগ</span>
+                    </button>
+
+                    <!-- Shopping Cart Button -->
+                    <button onclick="openCartSheet()" class="relative w-10 h-10 rounded-full gold-gradient-bg text-royal-950 flex items-center justify-center shadow-md active:scale-95 transition">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span id="cartCountBadge" class="absolute -top-1 -right-1 bg-royal-950 text-gold-400 border border-gold-500 text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">০</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== TAB 1: HOME (হোম) ==================== -->
+        <section id="tab-home" class="tab-view p-4 space-y-5">
+            
+            <!-- Live Search Bar -->
+            <div class="relative">
+                <input type="text" id="appSearchInput" placeholder="পোশাক খুঁজুন (পাঞ্জাবি, শাড়ি, থ্রি-পিস, বোরকা)..." 
+                    class="w-full bg-royal-800/90 text-white placeholder-slate-400 border border-gold-500/30 rounded-2xl py-3 pl-4 pr-11 focus:outline-none focus:border-gold-500 text-sm shadow-inner">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-3.5 text-gold-400"></i>
+            </div>
+
+            <!-- Hero Promo Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-royal-800 via-royal-900 to-royal-950 border border-gold-500/40 p-5 shadow-xl">
+                <div class="flex items-center justify-between gap-3 relative z-10">
+                    <div class="space-y-2 max-w-[68%]">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-300 text-[11px] font-semibold">
+                            <i class="fa-solid fa-crown mr-1 text-gold-400"></i>MF অফিশিয়াল স্টোর
+                        </span>
+                        <h2 class="text-lg sm:text-2xl font-bold text-white leading-snug">
+                            আভিজাত্য ও ঐতিহ্যের <span class="gold-gradient-text">রাজকীয় সংগ্রহ</span>
+                        </h2>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cash On, Cash In এবং bKash সুবিধায় সারাদেশে দ্রুত ডেলিভারি।
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-2">
+                            <button onclick="openAddProductSheet()" class="gold-gradient-bg text-royal-950 font-bold px-3.5 py-1.5 rounded-xl text-xs shadow active:scale-95 transition">
+                                <i class="fa-solid fa-images mr-1"></i>নতুন পোশাক ও ছবি যোগ
+                            </button>
+                            <button onclick="openInstallModal()" class="bg-royal-800 text-gold-200 border border-gold-500/40 font-semibold px-3 py-1.5 rounded-xl text-xs">
+                                <i class="fa-solid fa-mobile-screen mr-1 text-gold-400"></i>অ্যাপ ইনস্টল
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mini Royal Emblem -->
+                    <div class="w-24 h-24 shrink-0 rounded-full bg-royal-950 border-2 border-gold-500/80 flex items-center justify-center shadow-lg">
+                        <svg viewBox="0 0 100 100" class="w-20 h-20">
+                            <path d="M25 32 L32 16 L43 26 L50 12 L57 26 L68 16 L75 32 Z" fill="#D4AF37"/>
+                            <rect x="27" y="34" width="46" height="4" rx="2" fill="#D4AF37"/>
+                            <circle cx="50" cy="62" r="24" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                            <text x="50" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="22" fill="#F3E5AB">MF</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Category Filter Pills -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5">
+                    <h3 class="text-sm font-bold text-gold-200">ক্যাটাগরি নির্বাচন করুন</h3>
+                    <button onclick="switchTab('categories')" class="text-xs text-gold-400 hover:underline">সব দেখুন <i class="fa-solid fa-angle-right"></i></button>
+                </div>
+                <div id="homeCategoryChips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button data-category="সব" class="cat-chip shrink-0 px-4 py-2 rounded-full text-xs font-bold gold-gradient-bg text-royal-950 shadow">সব পোশাক</button>
+                    <button data-category="পাঞ্জাবি" class="cat-chip shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-royal-800 text-slate-200 border border-gold-500/20">পাঞ্জাবি</button>
+                    <button data-category="শাড়ি" class="cat-chip shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-royal-800 text-slate-200 border border-gold-500/20">শাড়ি</button>
+                    <button data-category="থ্রি-পিস" class="cat-chip shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-royal-800 text-slate-200 border border-gold-500/20">থ্রি-পিস</button>
+                    <button data-category="শার্ট ও ক্যাজুয়াল" class="cat-chip shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-royal-800 text-slate-200 border border-gold-500/20">শার্ট ও ক্যাজুয়াল</button>
+                    <button data-category="আবায়া ও বোরকা" class="cat-chip shrink-0 px-4 py-2 rounded-full text-xs font-medium bg-royal-800 text-slate-200 border border-gold-500/20">আবায়া ও বোরকা</button>
+                </div>
+            </div>
+
+            <!-- Product Catalog Grid -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-bold text-white">জনপ্রিয় <span class="gold-gradient-text">পোশাক সম্ভার</span></h3>
+                    <span id="productCountLabel" class="text-xs text-slate-400">৮টি পোশাক</span>
+                </div>
+
+                <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5">
+                    <!-- Populated via JavaScript -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="emptyState" class="hidden text-center py-12 bg-royal-800/50 rounded-3xl border border-gold-500/20 mt-2">
+                    <i class="fa-solid fa-shirt text-4xl text-gold-500/50 mb-3"></i>
+                    <h4 class="text-base font-bold text-white">কোনো পোশাক পাওয়া যায়নি!</h4>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">অন্য নাম দিয়ে আবার খুঁজুন</p>
+                    <button onclick="resetFilters()" class="gold-gradient-bg text-royal-950 font-bold px-5 py-2 rounded-full text-xs">সব পোশাক দেখুন</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: CATEGORIES (ক্যাটাগরি) ==================== -->
+        <section id="tab-categories" class="tab-view hidden p-4 space-y-5">
+            <div>
+                <h2 class="text-xl font-bold text-white">পোশাকের <span class="gold-gradient-text">ক্যাটাগরি</span></h2>
+                <p class="text-xs text-slate-400 mt-0.5">আপনার পছন্দের বিভাগ বেছে নিয়ে সরাসরি পোশাক দেখুন</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5" id="categoryCardsGrid">
+                <!-- Category Cards Populated by JS -->
+            </div>
+
+            <!-- Delivery & Payment Info Card -->
+            <div class="bg-royal-800/80 border border-gold-500/30 rounded-3xl p-4 space-y-3">
+                <h3 class="text-sm font-bold text-gold-300 flex items-center gap-2">
+                    <i class="fa-solid fa-truck-fast text-gold-400"></i>
+                    <span>ডেলিভারি ও পেমেন্ট সুবিধাসমূহ</span>
+                </h3>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-royal-900 p-2.5 rounded-2xl border border-gold-500/20">
+                        <i class="fa-solid fa-hand-holding-dollar text-gold-400 text-base mb-1 block"></i>
+                        <strong class="text-white block">Cash On</strong>
+                        <span class="text-[10px] text-slate-400">হাতে পেয়ে পেমেন্ট</span>
+                    </div>
+                    <div class="bg-royal-900 p-2.5 rounded-2xl border border-gold-500/20">
+                        <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-base mb-1 block"></i>
+                        <strong class="text-white block">Cash In</strong>
+                        <span class="text-[10px] text-slate-400">নগদ ক্যাশ ইন</span>
+                    </div>
+                    <div class="bg-royal-900 p-2.5 rounded-2xl border border-gold-500/20">
+                        <i class="fa-solid fa-mobile-screen-button text-pink-400 text-base mb-1 block"></i>
+                        <strong class="text-white block">bKash</strong>
+                        <span class="text-[10px] text-slate-400">০১৮৩৭৩২১০৭৫</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: ORDERS (অর্ডার) ==================== -->
+        <section id="tab-orders" class="tab-view hidden p-4 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-white">আমার <span class="gold-gradient-text">অর্ডারসমূহ</span></h2>
+                    <p class="text-xs text-slate-400 mt-0.5">আপনার সম্পন্ন করা সকল অর্ডারের তালিকা</p>
+                </div>
+                <span id="totalOrdersBadge" class="bg-royal-800 border border-gold-500/30 text-gold-300 text-xs font-bold px-3 py-1 rounded-full">০টি অর্ডার</span>
+            </div>
+
+            <div id="ordersHistoryContainer" class="space-y-3.5">
+                <!-- Order History Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: STORE & PROFILE (স্টোর ও প্রোফাইল) ==================== -->
+        <section id="tab-profile" class="tab-view hidden p-4 space-y-5">
+            
+            <!-- Store Identity Card -->
+            <div class="bg-gradient-to-b from-royal-800 to-royal-950 border border-gold-500/40 rounded-3xl p-6 text-center shadow-xl">
+                <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-royal-900 border-2 border-gold-500 flex items-center justify-center shadow-lg">
+                    <svg viewBox="0 0 100 100" class="w-16 h-16">
+                        <path d="M25 32 L32 16 L43 26 L50 12 L57 26 L68 16 L75 32 Z" fill="#D4AF37"/>
+                        <rect x="27" y="34" width="46" height="4" rx="2" fill="#D4AF37"/>
+                        <circle cx="50" cy="62" r="24" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+                        <text x="50" y="70" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="22" fill="#F3E5AB">MF</text>
+                    </svg>
+                </div>
+                <h2 class="font-serif text-3xl font-extrabold gold-gradient-text tracking-widest">MF</h2>
+                <p class="text-xs text-gold-200/80 mt-0.5">রাজকীয় পোশাক ও ফ্যাশন স্টোর</p>
+                <p class="text-xs text-slate-300 mt-3 bg-royal-900/90 py-2 px-3 rounded-xl border border-gold-500/20 inline-block">
+                    <i class="fa-solid fa-location-dot text-gold-400 mr-1"></i> নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার
+                </p>
+            </div>
+
+            <!-- Seller Admin Panel: Add Multiple Pictures & Products -->
+            <div class="bg-royal-800/90 border border-gold-500/30 rounded-3xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl gold-gradient-bg text-royal-950 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-images"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">বিক্রেতা প্যানেল</h3>
+                        <p class="text-xs text-slate-400">একাধিক ছবিসহ নতুন পোশাক যোগ করুন</p>
+                    </div>
+                </div>
+                <button onclick="openAddProductSheet()" class="gold-gradient-bg text-royal-950 font-bold px-4 py-2.5 rounded-xl text-xs shadow active:scale-95 transition">
+                    + পণ্য যোগ করুন
+                </button>
+            </div>
+
+            <!-- Contact, bKash & WhatsApp Card -->
+            <div class="bg-royal-800/80 border border-gold-500/25 rounded-3xl p-4 space-y-3">
+                <h3 class="text-sm font-bold text-gold-300">সরাসরি যোগাযোগ ও পেমেন্ট নম্বর</h3>
+                
+                <!-- Phone / bKash Copy Row -->
+                <div class="bg-royal-900 p-3 rounded-2xl border border-gold-500/20 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">বিকাশ (Personal) ও হটলাইন</span>
+                            <strong class="text-sm text-white tracking-wide">০১৮৩৭৩২১০৭৫</strong>
+                        </div>
+                    </div>
+                    <button onclick="copyPhoneNumber()" class="bg-royal-800 hover:bg-royal-700 text-gold-300 border border-gold-500/30 px-3 py-1.5 rounded-xl text-xs font-semibold">
+                        <i class="fa-regular fa-copy mr-1"></i>কপি
+                    </button>
+                </div>
+
+                <!-- WhatsApp Row -->
+                <a href="https://wa.me/8801837321075?text=আসসালামু%20আলাইকুম%20MF,%20আমি%20পোশাক%20অর্ডার%20করতে%20চাই।" target="_blank"
+                    class="bg-emerald-600/15 hover:bg-emerald-600/25 p-3 rounded-2xl border border-emerald-500/30 flex items-center justify-between transition">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] text-emerald-300 block">WhatsApp অর্ডার ও চ্যাট</span>
+                            <strong class="text-sm text-white">০১৮৩৭৩২১০৭৫</strong>
+                        </div>
+                    </div>
+                    <span class="bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">মেসেজ দিন</span>
+                </a>
+            </div>
+
+            <!-- Install App Guide Card -->
+            <div class="bg-royal-800/80 border border-gold-500/25 rounded-3xl p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-royal-900 border border-gold-500/40 text-gold-400 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-white">মোবাইলে MF অ্যাপ ইনস্টল করুন</h3>
+                        <p class="text-xs text-slate-400">হোম স্ক্রিনে শর্টকাট যোগ করুন</p>
+                    </div>
+                </div>
+                <button onclick="openInstallModal()" class="bg-royal-900 hover:bg-royal-700 text-gold-300 border border-gold-500/40 font-semibold px-3.5 py-2 rounded-xl text-xs">
+                    নির্দেশিকা
+                </button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-40">
+        <div class="bottom-nav-container bg-royal-950/95 backdrop-blur-lg border-t border-gold-500/30 px-2 py-2 grid grid-cols-4 gap-1 shadow-[0_-6px_25px_rgba(0,0,0,0.6)]">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-gold-400 transition">
+                <i class="fa-solid fa-house text-lg mb-0.5"></i>
+                <span class="text-[11px] font-bold">হোম</span>
+            </button>
+            <button onclick="switchTab('categories')" id="nav-categories" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 hover:text-gold-200 transition">
+                <i class="fa-solid fa-layer-group text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">ক্যাটাগরি</span>
+            </button>
+            <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn relative flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 hover:text-gold-200 transition">
+                <i class="fa-solid fa-receipt text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">অর্ডার</span>
+                <span id="navOrderDot" class="hidden absolute top-1 right-6 w-2 h-2 rounded-full bg-gold-400"></span>
+            </button>
+            <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center justify-center py-1 rounded-2xl text-slate-400 hover:text-gold-200 transition">
+                <i class="fa-solid fa-store text-lg mb-0.5"></i>
+                <span class="text-[11px] font-medium">স্টোর ও প্রোফাইল</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== MODAL: PRODUCT DETAIL & MULTI-IMAGE GALLERY ==================== -->
+    <div id="quickViewSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/80 backdrop-blur-xs">
+        <div onclick="closeQuickView()" class="flex-1"></div>
+        <div class="sheet-animate bg-royal-900 border-t-2 border-gold-500/50 rounded-t-3xl max-w-lg w-full mx-auto overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div class="w-12 h-1.5 bg-gold-500/30 rounded-full mx-auto mt-3 mb-1"></div>
+            <div id="quickViewContent" class="p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER: SHOPPING CART ==================== -->
+    <div id="cartSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/80 backdrop-blur-xs">
+        <div onclick="closeCartSheet()" class="flex-1"></div>
+        <div class="sheet-animate bg-royal-900 border-t-2 border-gold-500/50 rounded-t-3xl max-w-lg w-full mx-auto flex flex-col max-h-[88vh] shadow-2xl">
+            <div class="w-12 h-1.5 bg-gold-500/30 rounded-full mx-auto mt-3"></div>
+            <div class="px-5 py-3 border-b border-gold-500/20 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-gold-400 text-lg"></i>
+                    <h3 class="text-base font-bold text-white">আপনার শপিং ব্যাগ</h3>
+                </div>
+                <button onclick="closeCartSheet()" class="w-8 h-8 rounded-full bg-royal-800 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3">
+                <!-- Cart Items -->
+            </div>
+
+            <div id="cartFooter" class="p-4 border-t border-gold-500/20 bg-royal-950 space-y-2.5">
+                <div class="flex justify-between text-xs text-slate-300">
+                    <span>সাব-টোটাল:</span>
+                    <span id="cartSubtotal" class="font-semibold text-white">৳ ০</span>
+                </div>
+                <div class="flex justify-between text-xs text-slate-300">
+                    <span>ডেলিভারি চার্জ:</span>
+                    <span id="cartDelivery" class="font-semibold text-gold-400">৳ ১০০</span>
+                </div>
+                <div class="flex justify-between text-sm font-bold text-white pt-1.5 border-t border-gold-500/20">
+                    <span>সর্বমোট মূল্য:</span>
+                    <span id="cartTotal" class="text-gold-400 text-base">৳ ০</span>
+                </div>
+                <button onclick="openCheckoutSheet()" class="w-full gold-gradient-bg text-royal-950 font-bold py-3 rounded-2xl shadow-lg active:scale-98 transition flex items-center justify-center gap-2 text-sm">
+                    <span>অর্ডার সম্পন্ন করুন</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DRAWER: CHECKOUT (Cash On / Cash In / bKash) ==================== -->
+    <div id="checkoutSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/85 backdrop-blur-xs">
+        <div onclick="closeCheckoutSheet()" class="flex-1"></div>
+        <div class="sheet-animate bg-royal-900 border-t-2 border-gold-500/50 rounded-t-3xl max-w-lg w-full mx-auto p-5 max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="w-12 h-1.5 bg-gold-500/30 rounded-full mx-auto mb-3"></div>
+            
+            <!-- Checkout Form View -->
+            <div id="checkoutFormView">
+                <div class="flex items-center justify-between mb-4 pb-2 border-b border-gold-500/20">
+                    <h3 class="text-base font-bold text-white"><i class="fa-solid fa-truck-fast text-gold-400 mr-2"></i>ডেলিভারি ও পেমেন্ট তথ্য</h3>
+                    <button onclick="closeCheckoutSheet()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <form id="checkoutForm" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1">আপনার পূর্ণ নাম *</label>
+                        <input type="text" id="custName" required placeholder="যেমন: তানভীর আহমেদ" 
+                            class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" id="custPhone" required placeholder="০১XXXXXXXXX" 
+                            class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1">ডেলিভারি এলাকা *</label>
+                        <select id="custArea" onchange="updateCheckoutTotal()" class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-gold-500 text-sm">
+                            <option value="noakhali">নোয়াখালী / সেনবাগ / সেবারহাট এলাকা (চার্জ ৬০৳)</option>
+                            <option value="outside">সারা বাংলাদেশ হোম ডেলিভারি (চার্জ ১২০৳)</option>
+                            <option value="pickup">শোরুম পিকআপ - সেবারহাট উত্তর বাজার (ফ্রি ০৳)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1">সম্পূর্ণ ঠিকানা *</label>
+                        <textarea id="custAddress" rows="2" required placeholder="গ্রাম/রাস্তা, থানা, জেলা..." 
+                            class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2 text-white focus:outline-none focus:border-gold-500 text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1.5">ডেলিভারি ও পেমেন্ট পদ্ধতি *</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="flex flex-col gap-1 bg-royal-950 border border-gold-500/40 rounded-xl p-2.5 cursor-pointer text-xs">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="radio" name="payMethod" value="Cash On (ক্যাশ অন ডেলিভারি)" checked onchange="togglePaymentInfo()" class="accent-gold-500">
+                                    <span class="font-bold text-gold-300">Cash On</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400">হাতে পেয়ে নগদ</span>
+                            </label>
+
+                            <label class="flex flex-col gap-1 bg-royal-950 border border-gold-500/40 rounded-xl p-2.5 cursor-pointer text-xs">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="radio" name="payMethod" value="Cash In (ক্যাশ ইন)" onchange="togglePaymentInfo()" class="accent-gold-500">
+                                    <span class="font-bold text-emerald-400">Cash In</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400">সরাসরি ক্যাশ ইন</span>
+                            </label>
+
+                            <label class="flex flex-col gap-1 bg-royal-950 border border-gold-500/40 rounded-xl p-2.5 cursor-pointer text-xs">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="radio" name="payMethod" value="bKash (০১৮৩৭৩২১০৭৫)" onchange="togglePaymentInfo()" class="accent-gold-500">
+                                    <span class="font-bold text-pink-400">bKash</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400">বিকাশ পেমেন্ট</span>
+                            </label>
+                        </div>
+
+                        <!-- Dynamic Payment Instruction Box -->
+                        <div id="cashOnInfoBox" class="mt-2 p-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-[11px] text-gold-200">
+                            <i class="fa-solid fa-hand-holding-dollar text-gold-400 mr-1"></i><strong>Cash On:</strong> ডেলিভারি ম্যানের কাছ থেকে পোশাক বুঝে নিয়ে নগদ টাকা পরিশোধ করবেন।
+                        </div>
+                        <div id="cashInInfoBox" class="hidden mt-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-200">
+                            <i class="fa-solid fa-money-bill-transfer text-emerald-400 mr-1"></i><strong>Cash In:</strong> আমাদের শোরুমে (<strong>নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার</strong>) বা এজেন্টের মাধ্যমে সরাসরি ক্যাশ ইন করতে পারবেন।
+                        </div>
+                        <div id="bkashInfoBox" class="hidden mt-2 p-2.5 rounded-xl bg-pink-500/10 border border-pink-500/30 text-[11px] text-pink-200 flex items-center justify-between">
+                            <span>বিকাশ (Personal): <strong class="text-white text-xs">01837321075</strong></span>
+                            <button type="button" onclick="copyPhoneNumber()" class="bg-pink-600 text-white px-2.5 py-1 rounded-lg text-[10px] font-bold">কপি করুন</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-royal-950 p-3 rounded-xl border border-gold-500/20 flex justify-between items-center">
+                        <span class="text-xs text-slate-300">সর্বমোট বিল:</span>
+                        <span id="checkoutFinalAmount" class="text-base font-bold text-gold-400">৳ ০</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <button type="submit" class="gold-gradient-bg text-royal-950 font-bold py-3 rounded-xl shadow text-xs sm:text-sm">
+                            <i class="fa-solid fa-check-circle mr-1"></i>অর্ডার কনফার্ম
+                        </button>
+                        <button type="button" onclick="orderViaWhatsApp()" class="bg-emerald-600 text-white font-bold py-3 rounded-xl shadow text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-base"></i>WhatsApp-এ অর্ডার পাঠান
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Instant Order Confirmation Receipt View -->
+            <div id="orderSuccessView" class="hidden text-center py-4 space-y-3.5">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center text-emerald-400 text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white">অর্ডার সফলভাবে গৃহীত হয়েছে!</h3>
+                <p class="text-xs text-slate-300">আপনার অর্ডারটি <strong>"অর্ডার"</strong> ট্যাবে সংরক্ষিত হয়েছে।</p>
+                <div id="orderReceiptDetails" class="bg-royal-950 p-3.5 rounded-2xl border border-gold-500/30 text-left text-xs text-slate-300 space-y-1">
+                    <!-- Receipt Details -->
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                    <button onclick="viewOrdersAfterSuccess()" class="gold-gradient-bg text-royal-950 font-bold py-2.5 rounded-xl text-xs">অর্ডার দেখুন</button>
+                    <a id="receiptWhatsappLink" href="https://wa.me/8801837321075" target="_blank" class="bg-emerald-600 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>WhatsApp-এ রিসিট পাঠান
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD NEW PRODUCT & MULTIPLE PICTURES ==================== -->
+    <div id="addProductSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/85 backdrop-blur-xs">
+        <div onclick="closeAddProductSheet()" class="flex-1"></div>
+        <div class="sheet-animate bg-royal-900 border-t-2 border-gold-500/50 rounded-t-3xl max-w-lg w-full mx-auto p-5 max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="w-12 h-1.5 bg-gold-500/30 rounded-full mx-auto mb-3"></div>
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-gold-500/20">
+                <h3 class="text-base font-bold text-white"><i class="fa-solid fa-crown text-gold-400 mr-2"></i>নতুন পোশাক যোগ করুন</h3>
+                <button onclick="closeAddProductSheet()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form id="addProductForm" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1">পোশাকের নাম *</label>
+                    <input type="text" id="newProdName" required placeholder="যেমন: প্রিমিয়াম সিল্ক পাঞ্জাবি" 
+                        class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-white text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1">ক্যাটাগরি *</label>
+                        <select id="newProdCategory" class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-white text-sm">
+                            <option value="পাঞ্জাবি">পাঞ্জাবি</option>
+                            <option value="শাড়ি">শাড়ি</option>
+                            <option value="থ্রি-পিস">থ্রি-পিস</option>
+                            <option value="শার্ট ও ক্যাজুয়াল">শার্ট ও ক্যাজুয়াল</option>
+                            <option value="আবায়া ও বোরকা">আবায়া ও বোরকা</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gold-200 mb-1">মূল্য (টাকায় ৳) *</label>
+                        <input type="number" id="newProdPrice" required min="100" placeholder="২৪৫০" 
+                            class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2.5 text-white text-sm">
+                    </div>
+                </div>
+
+                <!-- Multiple Picture Upload & URL Section -->
+                <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-images text-gold-400"></i>
+                            <span>পোশাকের একাধিক ছবি যোগ করুন</span>
+                        </label>
+                        <span id="uploadedPhotoCounter" class="text-[11px] bg-royal-800 text-gold-300 px-2.5 py-0.5 rounded-full border border-gold-500/20">০টি ছবি</span>
+                    </div>
+
+                    <!-- Hidden Multi-File Input -->
+                    <input type="file" id="multiPhotoFileInput" accept="image/*" multiple class="hidden" onchange="handleMultiplePhotoFiles(event)">
+
+                    <!-- Action Buttons: Add Multiple Photos & Add URL -->
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="document.getElementById('multiPhotoFileInput').click()"
+                            class="bg-royal-800 hover:bg-royal-700 text-gold-200 border border-gold-500/50 py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <i class="fa-solid fa-folder-plus text-gold-400"></i>
+                            <span id="galleryBtnLabel">+ একাধিক ছবি যোগ করুন</span>
+                        </button>
+                        <button type="button" onclick="toggleUrlInputBox()"
+                            class="bg-royal-800 hover:bg-royal-700 text-slate-200 border border-gold-500/30 py-2.5 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-link text-gold-400"></i>
+                            <span>+ ছবির লিংক (URL)</span>
+                        </button>
+                    </div>
+
+                    <!-- Optional Image URL Input Bar -->
+                    <div id="extraUrlInputBox" class="hidden flex gap-2">
+                        <input type="url" id="newProdImageUrlInput" placeholder="https://example.com/photo.jpg" 
+                            class="flex-1 bg-royal-900 border border-gold-500/30 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-gold-500">
+                        <button type="button" onclick="addImageUrlToDraft()" 
+                            class="gold-gradient-bg text-royal-950 font-bold px-3.5 py-2 rounded-xl text-xs shrink-0">
+                            যোগ করুন
+                        </button>
+                    </div>
+
+                    <!-- Live Multi-Photo Thumbnail Preview Grid -->
+                    <div id="draftPhotosPreviewGrid" class="grid grid-cols-4 gap-2 pt-1">
+                        <!-- Thumbnails rendered dynamically -->
+                    </div>
+                    <p class="text-[10px] text-slate-400">টিপস: যেকোনো ছবিতে ট্যাপ করে <strong>প্রধান ছবি (Main)</strong> হিসেবে সেট করতে পারবেন।</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gold-200 mb-1">পোশাকের বিবরণ *</label>
+                    <textarea id="newProdDesc" rows="2" required placeholder="কাপড়ের মান ও ডিজাইন লিখুন..." 
+                        class="w-full bg-royal-950 border border-gold-500/30 rounded-xl px-3.5 py-2 text-white text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full gold-gradient-bg text-royal-950 font-bold py-3 rounded-xl shadow text-sm">
+                    অ্যাপে পোশাক প্রকাশ করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PWA APP INSTALL GUIDE ==================== -->
+    <div id="installAppModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-xs p-4">
+        <div class="bg-royal-900 border border-gold-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-royal-950 border border-gold-500 flex items-center justify-center font-serif font-extrabold text-gold-400">MF</div>
+                    <div>
+                        <h3 class="text-base font-bold text-white">MF মোবাইল অ্যাপ ইনস্টল</h3>
+                        <span class="text-[11px] text-gold-300">অফিশিয়াল Web App (PWA)</span>
+                    </div>
+                </div>
+                <button onclick="closeInstallModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="nativeInstallSection" class="hidden">
+                <button onclick="triggerNativeInstall()" class="w-full gold-gradient-bg text-royal-950 font-bold py-3 rounded-2xl shadow-lg flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-download"></i>
+                    <span>এখনই MF অ্যাপ ইনস্টল করুন</span>
+                </button>
+            </div>
+
+            <div class="bg-royal-950 p-4 rounded-2xl border border-gold-500/20 space-y-3 text-xs text-slate-300">
+                <div>
+                    <p class="font-bold text-gold-300 mb-1"><i class="fa-brands fa-android text-emerald-400 mr-1.5"></i>Android (Chrome ব্রাউজার):</p>
+                    <p>১. ব্রাউজারের উপরে ডানপাশে <strong>থ্রি-ডট (⋮)</strong> মেনুতে ক্লিক করুন।<br>২. <strong>"Add to Home screen"</strong> অথবা <strong>"Install app"</strong> অপশনে চাপ দিন।</p>
+                </div>
+                <div class="pt-2 border-t border-gold-500/15">
+                    <p class="font-bold text-gold-300 mb-1"><i class="fa-brands fa-apple text-white mr-1.5"></i>iPhone / iPad (Safari ব্রাউজার):</p>
+                    <p>১. নিচে <strong>Share (<i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> আইকনে চাপ দিন।<br>২. নিচে স্ক্রল করে <strong>"Add to Home Screen"</strong> নির্বাচন করুন।</p>
+                </div>
+            </div>
+
+            <button onclick="closeInstallModal()" class="w-full bg-royal-800 hover:bg-royal-700 text-gold-200 font-semibold py-2.5 rounded-xl text-xs">ঠিক আছে, বুঝেছি</button>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toastNotification" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] transform -translate-y-24 opacity-0 transition-all duration-300 bg-royal-800 border border-gold-500 text-white px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs whitespace-nowrap">
+        <i class="fa-solid fa-circle-check text-gold-400 text-sm"></i>
+        <span id="toastMessage">সফল হয়েছে!</span>
+    </div>
+
+    <!-- ==================== SAFE, ROCK-SOLID JAVASCRIPT ==================== -->
+    <script>
+        // --- 1. Safe Storage Wrapper (Never throws in restricted iframes) ---
+        const SafeStorage = {
+            get(key, fallback) {
+                try {
+                    const raw = window.localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            },
+            set(key, value) {
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(value));
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+        };
+
+        // --- 2. Safe PWA Manifest & Custom SVG Icon Setup ---
+        try {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <rect width="512" height="512" rx="110" fill="#0A1628"/>
+                <circle cx="256" cy="256" r="220" fill="none" stroke="#D4AF37" stroke-width="10"/>
+                <path d="M150 165 L182 95 L230 140 L256 75 L282 140 L330 95 L362 165 Z" fill="#D4AF37"/>
+                <rect x="158" y="175" width="196" height="16" rx="8" fill="#D4AF37"/>
+                <circle cx="256" cy="315" r="105" fill="none" stroke="#D4AF37" stroke-width="10"/>
+                <text x="256" y="348" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="105" fill="#F3E5AB">MF</text>
+            </svg>`;
+            const iconDataUri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+            const appleIcon = document.getElementById('appleTouchIcon');
+            const favIcon = document.getElementById('faviconIcon');
+            if (appleIcon) appleIcon.href = iconDataUri;
+            if (favIcon) favIcon.href = iconDataUri;
+
+            const manifestObj = {
+                name: "MF - রাজকীয় পোশাক ও ফ্যাশন স্টোর",
+                short_name: "MF",
+                description: "নোয়াখালী সেনবাগ সেবারহাট উত্তর বাজারের বিশ্বস্ত পোশাক ও ফ্যাশন অ্যাপ",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#0A1628",
+                theme_color: "#0A1628",
+                orientation: "portrait",
+                icons: [
+                    { src: iconDataUri, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconDataUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const manifestEl = document.getElementById('pwaManifest');
+            if (manifestEl) {
+                manifestEl.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+            }
+        } catch (err) {
+            // Silently ignore in sandboxed iframe environments
+        }
+
+        let deferredPrompt = null;
+        try {
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                const btnSec = document.getElementById('nativeInstallSection');
+                if (btnSec) btnSec.classList.remove('hidden');
+            });
+        } catch (err) {}
+
+        function triggerNativeInstall() {
+            try {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then(() => {
+                        deferredPrompt = null;
+                        closeInstallModal();
+                    });
+                }
+            } catch (err) {
+                closeInstallModal();
+            }
+        }
+
+        function openInstallModal() {
+            const modal = document.getElementById('installAppModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('installAppModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- 3. Product Catalog Data & App State ---
+        const initialProducts = [
+            {
+                id: 1,
+                name: "রয়্যাল নেভি গোল্ড এমব্রয়ডারি পাঞ্জাবি",
+                category: "পাঞ্জাবি",
+                price: 2650,
+                badge: "বেস্ট সেলার",
+                image: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "প্রিমিয়াম কটন সিল্ক কাপড়ের ওপর নিখুঁত সোনালী এমব্রয়ডারি কাজ করা রাজকীয় পাঞ্জাবি।"
+            },
+            {
+                id: 2,
+                name: "ঐতিহ্যবাহী ঢাকাই জামদানি শাড়ি",
+                category: "শাড়ি",
+                price: 4800,
+                badge: "এক্সক্লুসিভ",
+                image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "হাতে বোনা খাঁটি ঢাকাই জামদানি শাড়ি। সোনালী জরির নিপুণ কারুকাজ।"
+            },
+            {
+                id: 3,
+                name: "লাক্সারি জর্জেট পার্টি থ্রি-পিস সেট",
+                category: "থ্রি-পিস",
+                price: 3200,
+                badge: "নতুন",
+                image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "সফট পিওর জর্জেট কামিজ, কারচুপি কাজের ওড়না এবং সিল্ক সালোয়ার।"
+            },
+            {
+                id: 4,
+                name: "দুবাই চেরি প্রিমিয়াম আবায়া ও হিজাব",
+                category: "আবায়া ও বোরকা",
+                price: 2450,
+                badge: "জনপ্রিয়",
+                image: "https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "অরিজিনাল দুবাই চেরি ফ্যাব্রিকে তৈরি মডেস্ট ও স্টাইলিশ আবায়া সেট।"
+            },
+            {
+                id: 5,
+                name: "প্রিমিয়াম অক্সফোর্ড ফরমাল শার্ট",
+                category: "শার্ট ও ক্যাজুয়াল",
+                price: 1450,
+                badge: "স্টক সীমিত",
+                image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "১০০% কটন অক্সফোর্ড ফ্যাব্রিক, অফিস কিংবা ক্যাজুয়াল ব্যবহারের জন্য স্মার্ট ফিট।"
+            },
+            {
+                id: 6,
+                name: "মহারাজা অফ-হোয়াইট কাতান পাঞ্জাবি",
+                category: "পাঞ্জাবি",
+                price: 2950,
+                badge: "প্রিমিয়াম",
+                image: "https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1622122201714-77da0ca8e5d2?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "বিয়ে ও বিশেষ অনুষ্ঠানের জন্য এক্সক্লুসিভ টেক্সচার্ড কাতান পাঞ্জাবি।"
+            },
+            {
+                id: 7,
+                name: "বেনারসি কাতান ব্রাইডাল শাড়ি",
+                category: "শাড়ি",
+                price: 5500,
+                badge: "রাজকীয়",
+                image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "গর্জিয়াস বেনারসি কাতান শাড়ি, পার্টি ও বিয়ের অনুষ্ঠানের জন্য অনন্য।"
+            },
+            {
+                id: 8,
+                name: "হ্যান্ড-পেইন্টেড কটন বুটিক থ্রি-পিস",
+                category: "থ্রি-পিস",
+                price: 1850,
+                badge: "আরামদায়ক",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+                images: [
+                    "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+                    "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80"
+                ],
+                description: "প্রতিদিনের ব্যবহারের জন্য ১০০% সুতি কাপড়ের বুটিক থ্রি-পিস।"
+            }
+        ];
+
+        let products = SafeStorage.get('mf_app_products', initialProducts);
+        products = products.map(p => ({
+            ...p,
+            images: (Array.isArray(p.images) && p.images.length > 0) ? p.images : [p.image]
+        }));
+        let cart = SafeStorage.get('mf_app_cart', []);
+        let orderHistory = SafeStorage.get('mf_app_orders', []);
+        let activeCategory = "সব";
+        let searchQuery = "";
+        let selectedSize = "L";
+        let draftProductPhotos = [];
+        let activeGalleryImages = [];
+        let activeGalleryIndex = 0;
+        let touchStartX = 0;
+
+        // Convert English numerals to Bengali numerals
+        function toBanglaNumber(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, d => bnDigits[d]);
+        }
+
+        // --- 4. Bottom Tab Navigation ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+            const activeSec = document.getElementById('tab-' + tabName);
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-gold-400');
+                btn.classList.add('text-slate-400');
+                const label = btn.querySelector('span');
+                if (label) {
+                    label.classList.remove('font-bold');
+                    label.classList.add('font-medium');
+                }
+            });
+
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('text-gold-400');
+                const label = activeBtn.querySelector('span');
+                if (label) {
+                    label.classList.remove('font-medium');
+                    label.classList.add('font-bold');
+                }
+            }
+
+            if (tabName === 'orders') {
+                renderOrderHistory();
+            } else if (tabName === 'categories') {
+                renderCategoryTabCards();
+            }
+
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+        }
+
+        // --- 5. Product Grid & Category Filtering ---
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('productCountLabel');
+
+            const filtered = products.filter(p => {
+                const matchCategory = activeCategory === "সব" || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                    p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            countLabel.textContent = `${toBanglaNumber(filtered.length)}টি পোশাক`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                const gallery = (product.images && product.images.length > 0) ? product.images : [product.image];
+                return `
+                <div onclick="openQuickView(${product.id})" class="bg-royal-800/90 border border-gold-500/25 active:scale-[0.98] transition rounded-2xl overflow-hidden shadow-md flex flex-col justify-between cursor-pointer">
+                    <div>
+                        <div class="relative h-44 sm:h-56 bg-royal-950 overflow-hidden">
+                            <img src="${gallery[0]}" alt="${product.name}" 
+                                onerror="this.src='https://placehold.co/500x600/0A1628/D4AF37?text=MF'"
+                                class="w-full h-full object-cover">
+                            ${product.badge ? `
+                                <span class="absolute top-2 left-2 bg-royal-950/90 text-gold-300 border border-gold-500/30 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                                    ${product.badge}
+                                </span>` : ''}
+                            ${gallery.length > 1 ? `
+                                <span class="absolute bottom-2 right-2 bg-royal-950/90 text-gold-200 border border-gold-500/40 text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 shadow">
+                                    <i class="fa-solid fa-camera text-gold-400"></i>
+                                    <span>${toBanglaNumber(gallery.length)}টি ছবি</span>
+                                </span>` : ''}
+                        </div>
+                        <div class="p-3">
+                            <span class="text-[10px] text-gold-400 font-medium block">${product.category}</span>
+                            <h4 class="text-xs sm:text-sm font-bold text-white line-clamp-2 mt-0.5 leading-snug">${product.name}</h4>
+                        </div>
+                    </div>
+                    <div class="px-3 pb-3 pt-1 flex items-center justify-between">
+                        <span class="text-sm sm:text-base font-bold text-gold-400">৳ ${toBanglaNumber(product.price)}</span>
+                        <span class="w-8 h-8 rounded-xl gold-gradient-bg text-royal-950 flex items-center justify-center text-xs font-bold shadow">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function renderCategoryTabCards() {
+            const categoriesMeta = [
+                { name: "পাঞ্জাবি", icon: "fa-vest", desc: "রাজকীয় কটন ও সিল্ক পাঞ্জাবি" },
+                { name: "শাড়ি", icon: "fa-gem", desc: "ঢাকাই জামদানি ও বেনারসি" },
+                { name: "থ্রি-পিস", icon: "fa-shirt", desc: "পার্টি জর্জেট ও কটন বুটিক" },
+                { name: "শার্ট ও ক্যাজুয়াল", icon: "fa-user-tie", desc: "ফরমাল ও ক্যাজুয়াল শার্ট" },
+                { name: "আবায়া ও বোরকা", icon: "fa-crown", desc: "দুবাই চেরি মডেস্ট কালেকশন" },
+                { name: "সব", icon: "fa-layer-group", desc: "সকল পোশাক একসাথে দেখুন" }
+            ];
+
+            document.getElementById('categoryCardsGrid').innerHTML = categoriesMeta.map(cat => {
+                const count = cat.name === "সব"
+                    ? products.length
+                    : products.filter(p => p.category === cat.name).length;
+
+                return `
+                    <div onclick="selectCategoryFromTab('${cat.name}')" class="bg-royal-800/90 border border-gold-500/30 rounded-3xl p-4 cursor-pointer active:scale-95 transition flex flex-col justify-between">
+                        <div class="w-11 h-11 rounded-2xl bg-royal-950 border border-gold-500/40 text-gold-400 flex items-center justify-center text-lg mb-3">
+                            <i class="fa-solid ${cat.icon}"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">${cat.name === 'সব' ? 'সব পোশাক' : cat.name}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${cat.desc}</p>
+                            <span class="inline-block mt-2 text-[11px] font-bold text-gold-400">${toBanglaNumber(count)}টি আইটেম <i class="fa-solid fa-arrow-right ml-0.5"></i></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectCategoryFromTab(catName) {
+            activeCategory = catName;
+            document.querySelectorAll('.cat-chip').forEach(btn => {
+                if (btn.getAttribute('data-category') === catName) {
+                    btn.classList.remove('bg-royal-800', 'text-slate-200', 'border', 'border-gold-500/20', 'font-medium');
+                    btn.classList.add('gold-gradient-bg', 'text-royal-950', 'font-bold', 'shadow');
+                } else {
+                    btn.classList.remove('gold-gradient-bg', 'text-royal-950', 'font-bold', 'shadow');
+                    btn.classList.add('bg-royal-800', 'text-slate-200', 'border', 'border-gold-500/20', 'font-medium');
+                }
+            });
+            renderProducts();
+            switchTab('home');
+        }
+
+        document.querySelectorAll('.cat-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                selectCategoryFromTab(chip.getAttribute('data-category'));
+            });
+        });
+
+        document.getElementById('appSearchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderProducts();
+        });
+
+        function resetFilters() {
+            searchQuery = "";
+            document.getElementById('appSearchInput').value = "";
+            selectCategoryFromTab("সব");
+        }
+
+        // --- 6. Product Detail Modal & Multi-Image Gallery Viewer ---
+        function openQuickView(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            selectedSize = "L";
+            activeGalleryImages = (product.images && product.images.length > 0) ? product.images : [product.image];
+            activeGalleryIndex = 0;
+
+            document.getElementById('quickViewContent').innerHTML = `
+                <!-- Multi-Image Main Viewer -->
+                <div class="relative rounded-2xl overflow-hidden bg-royal-950 border border-gold-500/30 h-64 sm:h-72 select-none"
+                    ontouchstart="handleGalleryTouchStart(event)" ontouchend="handleGalleryTouchEnd(event)">
+                    <img id="quickViewMainImg" src="${activeGalleryImages[0]}" alt="${product.name}" 
+                        onerror="this.src='https://placehold.co/500x600/0A1628/D4AF37?text=MF'"
+                        class="w-full h-full object-cover transition-opacity duration-200">
+                    
+                    <button type="button" onclick="closeQuickView()" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-royal-950/85 text-white border border-gold-500/30 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    ${activeGalleryImages.length > 1 ? `
+                        <button type="button" onclick="stepGalleryPhoto(-1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-royal-950/85 text-gold-300 border border-gold-500/40 flex items-center justify-center active:scale-90">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button type="button" onclick="stepGalleryPhoto(1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-royal-950/85 text-gold-300 border border-gold-500/40 flex items-center justify-center active:scale-90">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                        <span id="galleryCounterBadge" class="absolute bottom-2.5 right-2.5 bg-royal-950/90 text-gold-200 border border-gold-500/40 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                            ১ / ${toBanglaNumber(activeGalleryImages.length)}
+                        </span>
+                    ` : ''}
+                </div>
+
+                <!-- Clickable Thumbnail Strip -->
+                ${activeGalleryImages.length > 1 ? `
+                    <div id="quickViewThumbs" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+                        ${activeGalleryImages.map((imgSrc, idx) => `
+                            <button type="button" onclick="setGalleryPhoto(${idx})" 
+                                class="qv-thumb shrink-0 w-14 h-16 rounded-xl overflow-hidden border-2 transition ${idx === 0 ? 'border-gold-400 scale-105' : 'border-gold-500/20 opacity-65'}">
+                                <img src="${imgSrc}" onerror="this.src='https://placehold.co/200x200/0A1628/D4AF37?text=MF'" class="w-full h-full object-cover">
+                            </button>
+                        `).join('')}
+                    </div>
+                ` : ''}
+
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] text-gold-400 font-semibold">${product.category}</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white leading-snug">${product.name}</h3>
+                    </div>
+                    <p class="text-xl font-bold text-gold-400 shrink-0">৳ ${toBanglaNumber(product.price)}</p>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">${product.description}</p>
+                
+                <div>
+                    <span class="block text-xs text-gold-200 mb-2 font-semibold">সাইজ নির্বাচন করুন:</span>
+                    <div class="grid grid-cols-4 gap-2">
+                        ${['S', 'M', 'L', 'XL'].map(size => `
+                            <button type="button" onclick="selectSize('${size}', this)" 
+                                class="size-opt py-2 rounded-xl border text-xs font-bold transition ${size === 'L' ? 'gold-gradient-bg text-royal-950 border-gold-400' : 'bg-royal-950 text-slate-300 border-gold-500/30'}">
+                                ${size}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="addToCart(${product.id})" class="gold-gradient-bg text-royal-950 font-bold py-3 rounded-2xl shadow text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>কার্টে যোগ করুন</span>
+                    </button>
+                    <a href="https://wa.me/8801837321075?text=${encodeURIComponent(`আসসালামু আলাইকুম MF, আমি "${product.name}" (মূল্য: ৳${product.price}) অর্ডার করতে চাই।`)}" target="_blank"
+                        class="bg-emerald-600 text-white font-bold py-3 rounded-2xl shadow text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp-এ অর্ডার</span>
+                    </a>
+                </div>
+            `;
+
+            const sheet = document.getElementById('quickViewSheet');
+            sheet.classList.remove('hidden');
+            sheet.classList.add('flex');
+        }
+
+        function setGalleryPhoto(idx) {
+            if (!activeGalleryImages.length) return;
+            activeGalleryIndex = (idx + activeGalleryImages.length) % activeGalleryImages.length;
+            const mainImg = document.getElementById('quickViewMainImg');
+            if (mainImg) mainImg.src = activeGalleryImages[activeGalleryIndex];
+
+            const counter = document.getElementById('galleryCounterBadge');
+            if (counter) {
+                counter.textContent = `${toBanglaNumber(activeGalleryIndex + 1)} / ${toBanglaNumber(activeGalleryImages.length)}`;
+            }
+
+            document.querySelectorAll('.qv-thumb').forEach((btn, i) => {
+                if (i === activeGalleryIndex) {
+                    btn.classList.add('border-gold-400', 'scale-105');
+                    btn.classList.remove('border-gold-500/20', 'opacity-65');
+                } else {
+                    btn.classList.remove('border-gold-400', 'scale-105');
+                    btn.classList.add('border-gold-500/20', 'opacity-65');
+                }
+            });
+        }
+
+        function stepGalleryPhoto(delta) {
+            setGalleryPhoto(activeGalleryIndex + delta);
+        }
+
+        function handleGalleryTouchStart(e) {
+            try { touchStartX = e.changedTouches[0].screenX; } catch (err) {}
+        }
+
+        function handleGalleryTouchEnd(e) {
+            try {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 35) {
+                    stepGalleryPhoto(diff < 0 ? 1 : -1);
+                }
+            } catch (err) {}
+        }
+
+        function selectSize(size, btn) {
+            selectedSize = size;
+            document.querySelectorAll('.size-opt').forEach(b => {
+                b.classList.remove('gold-gradient-bg', 'text-royal-950', 'border-gold-400');
+                b.classList.add('bg-royal-950', 'text-slate-300', 'border-gold-500/30');
+            });
+            btn.classList.remove('bg-royal-950', 'text-slate-300', 'border-gold-500/30');
+            btn.classList.add('gold-gradient-bg', 'text-royal-950', 'border-gold-400');
+        }
+
+        function closeQuickView() {
+            const sheet = document.getElementById('quickViewSheet');
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+        }
+
+        // --- 7. Shopping Cart Drawer ---
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const mainImg = (product.images && product.images.length > 0) ? product.images[0] : product.image;
+            const existingIdx = cart.findIndex(item => item.id === productId && item.size === selectedSize);
+            if (existingIdx > -1) {
+                cart[existingIdx].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: mainImg,
+                    size: selectedSize,
+                    qty: 1
+                });
+            }
+
+            saveAndRenderCart();
+            closeQuickView();
+            showToast(`"${product.name}" (${selectedSize}) ব্যাগে যোগ হয়েছে`);
+        }
+
+        function updateCartQty(idx, delta) {
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            SafeStorage.set('mf_app_cart', cart);
+            const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartCountBadge').textContent = toBanglaNumber(totalQty);
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-bag-shopping text-4xl text-gold-500/30 mb-2"></i>
+                        <p class="text-sm text-slate-300 font-semibold">আপনার শপিং ব্যাগ খালি!</p>
+                        <p class="text-xs text-slate-500 mt-1">পছন্দের পোশাক বেছে ব্যাগে যোগ করুন</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3 bg-royal-950 p-2.5 rounded-2xl border border-gold-500/20 items-center">
+                    <img src="${item.image}" onerror="this.src='https://placehold.co/200x200/0A1628/D4AF37?text=MF'" class="w-14 h-16 object-cover rounded-xl bg-royal-800">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs font-bold text-white truncate">${item.name}</h4>
+                        <span class="text-[11px] text-gold-400 block">সাইজ: ${item.size} • ৳ ${toBanglaNumber(item.price)}</span>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-royal-800 text-white text-xs">-</button>
+                            <span class="text-xs font-bold text-white">${toBanglaNumber(item.qty)}</span>
+                            <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-royal-800 text-white text-xs">+</button>
+                        </div>
+                    </div>
+                    <button onclick="updateCartQty(${idx}, -${item.qty})" class="text-slate-500 hover:text-red-400 p-1.5">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const delivery = subtotal >= 3000 ? 0 : 100;
+            document.getElementById('cartSubtotal').textContent = `৳ ${toBanglaNumber(subtotal)}`;
+            document.getElementById('cartDelivery').textContent = delivery === 0 ? "ফ্রি (৳ ০)" : `৳ ${toBanglaNumber(delivery)}`;
+            document.getElementById('cartTotal').textContent = `৳ ${toBanglaNumber(subtotal + delivery)}`;
+        }
+
+        function openCartSheet() {
+            const sheet = document.getElementById('cartSheet');
+            sheet.classList.remove('hidden');
+            sheet.classList.add('flex');
+        }
+
+        function closeCartSheet() {
+            const sheet = document.getElementById('cartSheet');
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+        }
+
+        // --- 8. Checkout & Order History ---
+        function openCheckoutSheet() {
+            if (cart.length === 0) return;
+            closeCartSheet();
+            document.getElementById('checkoutFormView').classList.remove('hidden');
+            document.getElementById('orderSuccessView').classList.add('hidden');
+            updateCheckoutTotal();
+            togglePaymentInfo();
+
+            const sheet = document.getElementById('checkoutSheet');
+            sheet.classList.remove('hidden');
+            sheet.classList.add('flex');
+        }
+
+        function closeCheckoutSheet() {
+            const sheet = document.getElementById('checkoutSheet');
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+        }
+
+        function togglePaymentInfo() {
+            const checkedInput = document.querySelector('input[name="payMethod"]:checked');
+            const method = checkedInput ? checkedInput.value : 'Cash On';
+            document.getElementById('cashOnInfoBox').classList.toggle('hidden', !method.includes('Cash On'));
+            document.getElementById('cashInInfoBox').classList.toggle('hidden', !method.includes('Cash In'));
+            document.getElementById('bkashInfoBox').classList.toggle('hidden', !method.includes('bKash'));
+        }
+
+        function updateCheckoutTotal() {
+            const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const area = document.getElementById('custArea').value;
+            let deliveryCharge = (area === 'pickup' || subtotal >= 3000) ? 0 : (area === 'noakhali' ? 60 : 120);
+            const finalTotal = subtotal + deliveryCharge;
+            document.getElementById('checkoutFinalAmount').textContent = `৳ ${toBanglaNumber(finalTotal)} ${deliveryCharge === 0 ? '(ফ্রি ডেলিভারি)' : ''}`;
+            return { subtotal, deliveryCharge, finalTotal };
+        }
+
+        function buildWhatsAppOrderText(name, phone, address, payMethod, finalTotal) {
+            const itemsList = cart.map((i, idx) => `${idx + 1}. ${i.name} (সাইজ: ${i.size}) x${i.qty} = ৳${i.price * i.qty}`).join('\n');
+            return `আসসালামু আলাইকুম MF,\nআমি অ্যাপ থেকে নিচের পোশাকগুলো অর্ডার করছি:\n\n${itemsList}\n\nসর্বমোট বিল: ৳${finalTotal}\nপেমেন্ট/ডেলিভারি: ${payMethod}\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${address}`;
+        }
+
+        function orderViaWhatsApp() {
+            const name = document.getElementById('custName').value.trim() || "সম্মানিত ক্রেতা";
+            const phone = document.getElementById('custPhone').value.trim() || "দেওয়া হয়নি";
+            const address = document.getElementById('custAddress').value.trim() || "দেওয়া হয়নি";
+            const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+            const { finalTotal } = updateCheckoutTotal();
+            const msg = buildWhatsAppOrderText(name, phone, address, payMethod, finalTotal);
+            window.open(`https://wa.me/8801837321075?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const payMethod = document.querySelector('input[name="payMethod"]:checked').value;
+            const { finalTotal } = updateCheckoutTotal();
+            const orderId = "MF-" + Math.floor(100000 + Math.random() * 900000);
+            let dateStr = "";
+            try {
+                dateStr = new Date().toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+            } catch (err) {
+                dateStr = new Date().toDateString();
+            }
+
+            const newOrder = {
+                orderId,
+                date: dateStr,
+                name,
+                phone,
+                address,
+                payMethod,
+                total: finalTotal,
+                items: [...cart]
+            };
+
+            orderHistory.unshift(newOrder);
+            SafeStorage.set('mf_app_orders', orderHistory);
+            document.getElementById('navOrderDot').classList.remove('hidden');
+
+            const waMessage = buildWhatsAppOrderText(name, phone, address, payMethod, finalTotal);
+            document.getElementById('receiptWhatsappLink').href = `https://wa.me/8801837321075?text=${encodeURIComponent(`অর্ডার আইডি: ${orderId}\n` + waMessage)}`;
+
+            document.getElementById('orderReceiptDetails').innerHTML = `
+                <p><strong class="text-gold-400">অর্ডার আইডি:</strong> ${orderId}</p>
+                <p><strong class="text-gold-400">নাম:</strong> ${name} (${phone})</p>
+                <p><strong class="text-gold-400">পেমেন্ট:</strong> ${payMethod}</p>
+                <p><strong class="text-gold-400">মোট বিল:</strong> ৳ ${toBanglaNumber(finalTotal)}</p>
+                <p class="text-[11px] text-gold-300 pt-1 border-t border-gold-500/20">শোরুম: নোয়াখালী, সেনবাগ, সেবারহাট উত্তর বাজার</p>
+            `;
+
+            cart = [];
+            saveAndRenderCart();
+            this.reset();
+
+            document.getElementById('checkoutFormView').classList.add('hidden');
+            document.getElementById('orderSuccessView').classList.remove('hidden');
+        });
+
+        function viewOrdersAfterSuccess() {
+            closeCheckoutSheet();
+            switchTab('orders');
+        }
+
+        function renderOrderHistory() {
+            const container = document.getElementById('ordersHistoryContainer');
+            document.getElementById('totalOrdersBadge').textContent = `${toBanglaNumber(orderHistory.length)}টি অর্ডার`;
+            document.getElementById('navOrderDot').classList.add('hidden');
+
+            if (orderHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 bg-royal-800/50 rounded-3xl border border-gold-500/20">
+                        <i class="fa-solid fa-receipt text-4xl text-gold-500/40 mb-3"></i>
+                        <h3 class="text-base font-bold text-white">এখনো কোনো অর্ডার করা হয়নি</h3>
+                        <p class="text-xs text-slate-400 mt-1 mb-4">আপনার পছন্দের পোশাক অর্ডার করলে এখানে দেখতে পাবেন</p>
+                        <button onclick="switchTab('home')" class="gold-gradient-bg text-royal-950 font-bold px-5 py-2 rounded-full text-xs">কেনাকাটা শুরু করুন</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orderHistory.map(order => `
+                <div class="bg-royal-800/90 border border-gold-500/30 rounded-3xl p-4 space-y-2.5 shadow">
+                    <div class="flex items-center justify-between border-b border-gold-500/15 pb-2">
+                        <div>
+                            <span class="text-xs font-bold text-gold-400">${order.orderId}</span>
+                            <span class="text-[10px] text-slate-400 block">${order.date}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
+                            অর্ডার গৃহীত
+                        </span>
+                    </div>
+                    <div class="space-y-1 text-xs text-slate-300">
+                        ${order.items.map(i => `<p class="truncate">• ${i.name} (${i.size}) × ${toBanglaNumber(i.qty)}</p>`).join('')}
+                    </div>
+                    <div class="pt-2 border-t border-gold-500/15 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">${order.payMethod}</span>
+                        <strong class="text-gold-400 text-sm">৳ ${toBanglaNumber(order.total)}</strong>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 9. Seller Add Product & Multiple Pictures Upload ---
+        function openAddProductSheet() {
+            draftProductPhotos = [];
+            document.getElementById('addProductForm').reset();
+            document.getElementById('extraUrlInputBox').classList.add('hidden');
+            renderDraftPhotoPreviews();
+            const sheet = document.getElementById('addProductSheet');
+            sheet.classList.remove('hidden');
+            sheet.classList.add('flex');
+        }
+
+        function closeAddProductSheet() {
+            const sheet = document.getElementById('addProductSheet');
+            sheet.classList.add('hidden');
+            sheet.classList.remove('flex');
+        }
+
+        function toggleUrlInputBox() {
+            const box = document.getElementById('extraUrlInputBox');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('newProdImageUrlInput').focus();
+            }
+        }
+
+        function compressImageFile(file) {
+            return new Promise((resolve) => {
+                try {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const img = new Image();
+                        img.onload = function() {
+                            try {
+                                const maxDim = 650;
+                                let width = img.width;
+                                let height = img.height;
+                                if (width > maxDim || height > maxDim) {
+                                    if (width > height) {
+                                        height = Math.round((height * maxDim) / width);
+                                        width = maxDim;
+                                    } else {
+                                        width = Math.round((width * maxDim) / height);
+                                        height = maxDim;
+                                    }
+                                }
+                                const canvas = document.createElement('canvas');
+                                canvas.width = width;
+                                canvas.height = height;
+                                const ctx = canvas.getContext('2d');
+                                ctx.drawImage(img, 0, 0, width, height);
+                                resolve(canvas.toDataURL('image/jpeg', 0.72));
+                            } catch (e) {
+                                resolve(event.target.result);
+                            }
+                        };
+                        img.onerror = () => resolve(event.target.result);
+                        img.src = event.target.result;
+                    };
+                    reader.onerror = () => resolve(null);
+                    reader.readAsDataURL(file);
+                } catch (err) {
+                    resolve(null);
+                }
+            });
+        }
+
+        async function handleMultiplePhotoFiles(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            showToast(`${toBanglaNumber(files.length)}টি ছবি প্রক্রিয়াকরণ হচ্ছে...`);
+            for (const file of files) {
+                if (!file.type.startsWith('image/')) continue;
+                const compressedDataUrl = await compressImageFile(file);
+                if (compressedDataUrl) {
+                    draftProductPhotos.push(compressedDataUrl);
+                }
+            }
+            event.target.value = "";
+            renderDraftPhotoPreviews();
+            showToast(`মোট ${toBanglaNumber(draftProductPhotos.length)}টি ছবি যুক্ত হয়েছে!`);
+        }
+
+        function addImageUrlToDraft() {
+            const input = document.getElementById('newProdImageUrlInput');
+            const url = input.value.trim();
+            if (!url) {
+                showToast('অনুগ্রহ করে একটি ছবির লিংক দিন');
+                return;
+            }
+            draftProductPhotos.push(url);
+            input.value = "";
+            renderDraftPhotoPreviews();
+            showToast('ছবির লিংক যুক্ত হয়েছে!');
+        }
+
+        function removeDraftPhoto(index) {
+            draftProductPhotos.splice(index, 1);
+            renderDraftPhotoPreviews();
+        }
+
+        function setMainDraftPhoto(index) {
+            if (index <= 0 || index >= draftProductPhotos.length) return;
+            const [selected] = draftProductPhotos.splice(index, 1);
+            draftProductPhotos.unshift(selected);
+            renderDraftPhotoPreviews();
+            showToast('প্রধান ছবি (Main) পরিবর্তন করা হয়েছে');
+        }
+
+        function renderDraftPhotoPreviews() {
+            const grid = document.getElementById('draftPhotosPreviewGrid');
+            const counter = document.getElementById('uploadedPhotoCounter');
+            const btnLabel = document.getElementById('galleryBtnLabel');
+
+            counter.textContent = `${toBanglaNumber(draftProductPhotos.length)}টি ছবি`;
+            btnLabel.textContent = draftProductPhotos.length > 0 ? '+ আরও ছবি যোগ করুন' : '+ একাধিক ছবি যোগ করুন';
+
+            if (draftProductPhotos.length === 0) {
+                grid.innerHTML = `
+                    <div onclick="document.getElementById('multiPhotoFileInput').click()" 
+                        class="col-span-4 border border-dashed border-gold-500/35 rounded-xl py-4 text-center text-xs text-slate-400 cursor-pointer hover:border-gold-400 transition">
+                        <i class="fa-solid fa-cloud-arrow-up text-gold-400 text-lg mb-1 block"></i>
+                        এখানে ট্যাপ করে গ্যালারি থেকে একসাথে একাধিক ছবি বেছে নিন
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = draftProductPhotos.map((src, idx) => `
+                <div class="relative group aspect-square rounded-xl overflow-hidden border ${idx === 0 ? 'border-gold-400 ring-1 ring-gold-400' : 'border-gold-500/30'} bg-royal-900">
+                    <img src="${src}" onclick="setMainDraftPhoto(${idx})" title="প্রধান ছবি করতে ক্লিক করুন"
+                        onerror="this.src='https://placehold.co/300x300/0A1628/D4AF37?text=MF'"
+                        class="w-full h-full object-cover cursor-pointer">
+                    <button type="button" onclick="removeDraftPhoto(${idx})" title="ছবি মুছুন"
+                        class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center shadow">
+                        ×
+                    </button>
+                    ${idx === 0 ? `
+                        <span class="absolute bottom-0 inset-x-0 bg-gold-500 text-royal-950 text-[9px] font-extrabold text-center py-0.5">
+                            প্রধান ছবি
+                        </span>
+                    ` : `
+                        <button type="button" onclick="setMainDraftPhoto(${idx})"
+                            class="absolute bottom-0 inset-x-0 bg-royal-950/85 text-gold-300 text-[8px] text-center py-0.5">
+                            Main করুন
+                        </button>
+                    `}
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('newProdName').value.trim();
+            const category = document.getElementById('newProdCategory').value;
+            const price = parseInt(document.getElementById('newProdPrice').value, 10);
+            const description = document.getElementById('newProdDesc').value.trim();
+
+            const finalImages = draftProductPhotos.length > 0
+                ? [...draftProductPhotos]
+                : [`https://placehold.co/500x600/0A1628/D4AF37?text=${encodeURIComponent(category)}`];
+
+            products.unshift({
+                id: Date.now(),
+                name,
+                category,
+                price,
+                badge: "নতুন",
+                image: finalImages[0],
+                images: finalImages,
+                description
+            });
+
+            SafeStorage.set('mf_app_products', products);
+
+            draftProductPhotos = [];
+            this.reset();
+            closeAddProductSheet();
+            renderCategoryTabCards();
+            selectCategoryFromTab("সব");
+            showToast(`"${name}" (${toBanglaNumber(finalImages.length)}টি ছবিসহ) যুক্ত হয়েছে!`);
+        });
+
+        // --- 10. Helpers & Safe Initialization ---
+        function copyPhoneNumber() {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = '01837321075';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('নম্বর 01837321075 কপি করা হয়েছে!');
+            } catch (err) {
+                showToast('নম্বর: 01837321075');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMessage');
+            if (!toast || !toastMsg) return;
+            toastMsg.textContent = msg;
+            toast.classList.remove('-translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('-translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        function initApp() {
+            try {
+                renderProducts();
+                renderCategoryTabCards();
+                saveAndRenderCart();
+            } catch (err) {}
+
+            // Remove splash node cleanly after fade-out
+            setTimeout(() => {
+                const splash = document.getElementById('appSplashScreen');
+                if (splash) splash.style.display = 'none';
+            }, 1450);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
